@@ -1073,7 +1073,9 @@ func makeOfflineHandler(t *testing.T, inChan chan runwork.Work, syncDir string) 
 	t.Helper()
 
 	runHandle := runhandle.New()
+	finishInit := runHandle.WillInit()
 	require.NoError(t, runHandle.Init(runupsertertest.NewOfflineUpserter(t)))
+	finishInit()
 
 	factory := stream.HandlerFactory{
 		Logger: observabilitytest.NewTestLogger(t),
