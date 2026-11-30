@@ -19,6 +19,10 @@ Section headings should be at level 3 (e.g. `### Added`).
 - Hardened how the launch agent prepares a job's files: the job's Dockerfile, build context, dependency files and notebook entrypoint must stay inside the job's source directory, and jobs that point them elsewhere fail with a clear error. Files the agent generates are always written as regular files (@nicholaspun-wandb in https://github.com/wandb/wandb/pull/13486)
 - `wandb.Api().artifact(...)` now defers fetching an artifact's collection membership aliases until `Artifact.aliases` is accessed, then fetches them in 1,000-alias pages (@ibindlish in https://github.com/wandb/wandb/pull/13183)
 
+### Fixed
+
+- The launch agent removes a job's temporary build context once the image is built or the build fails, instead of leaving it on disk (@nicholaspun-wandb in https://github.com/wandb/wandb/pull/TBD)
+
 ### Removed
 
 - Removed the private `x_server_side_derived_summary` setting (@timoffex in https://github.com/wandb/wandb/pull/13466)

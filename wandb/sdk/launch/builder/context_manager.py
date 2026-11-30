@@ -147,8 +147,15 @@ class BuildContextManager:
         )
         return dockerfile_contents
 
+    def cleanup(self) -> None:
+        """Remove the build context directory."""
+        shutil.rmtree(self._directory, ignore_errors=True)
+
     def create_build_context(self, builder_type: str) -> tuple[str, str]:
         """Create the build context for the container image.
+
+        The caller owns the build context directory and should call
+        `cleanup()` once it is no longer needed, including when this raises.
 
         Returns:
             A pair of str: the path to the build context locally and the image
