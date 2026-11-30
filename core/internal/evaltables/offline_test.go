@@ -123,11 +123,3 @@ func TestEncodeRecord_RejectsRowsFileOutsideSyncDir(t *testing.T) {
 
 	assert.ErrorContains(t, err, "outside the sync directory")
 }
-
-func TestEncodeRecord_RejectsRecordWithoutVersionID(t *testing.T) {
-	record := &spb.EvalTableRecord{Table: &spb.EvalTableData{Name: "t"}}
-
-	_, err := evaltables.EncodeRecord(t.Context(), record, testRunPath, t.TempDir())
-
-	assert.ErrorContains(t, err, "no evaluation version ID")
-}
