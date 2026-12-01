@@ -104,13 +104,13 @@ func BenchmarkAppend(b *testing.B) {
 				}
 				rows[i] = row
 			}
-			builder := NewBuilder()
+			builder := newBuilder()
 			b.ReportAllocs()
 			b.ResetTimer()
 			for i := range b.N {
-				builder.Append(rows[i%len(rows)])
-				if builder.Rows() == len(rows) {
-					builder.Finish()
+				builder.append(rows[i%len(rows)])
+				if builder.rows() == len(rows) {
+					builder.finish()
 				}
 			}
 		})
